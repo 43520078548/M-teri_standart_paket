@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sevgiliye Özel Hediye</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- TEMEL AYARLAR --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+        body { background: #f5f6f8; min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; }
+
+        .app-container {
+            width: 100%; max-width: 450px; min-height: 100vh; background: #fbfbfb;
+            position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.05); display: flex; flex-direction: column;
+        }
+
+        /* --- 1. ŞİFRE EKRANI --- */
+        #login-screen {
+            position: fixed; top: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 450px;
+            height: 100vh; background: linear-gradient(180deg, #4b3839 0%, #a46261 45%, #db8b84 100%);
+            z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            padding: 25px; text-align: center; color: #fff; transition: opacity 0.5s ease;
+        }
+
+        .login-title { font-family: 'Dancing Script', cursive; font-size: 4rem; margin-bottom: 20px; font-weight: 700; }
+        .login-subtitle { font-size: 1rem; font-weight: 300; line-height: 1.6; margin-bottom: 25px; padding: 0 15px; opacity: 0.95; }
+        .password-label { font-size: 0.95rem; font-weight: 400; margin-bottom: 30px; }
+
+        .input-wrapper { position: relative; width: 100%; max-width: 340px; }
+        .input-wrapper input {
+            width: 100%; padding: 16px 110px 16px 25px; border-radius: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.4); background: rgba(255, 255, 255, 0.15);
+            color: #fff; font-size: 1rem; outline: none;
+        }
+        .input-wrapper input::placeholder { color: rgba(255, 255, 255, 0.65); }
+        .input-wrapper .action-btn {
+            position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+            background: #fff; color: #e06d6d; border: none; padding: 10px 22px;
+            border-radius: 30px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+            display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .error-alert {
+            color: #fff; background: rgba(230, 76, 101, 0.85); font-size: 0.85rem;
+            padding: 8px 15px; border-radius: 10px; margin-top: 15px; display: none;
+        }
+
+        /* --- 2. ANA İÇERİK --- */
+        #main-content { display: none; width: 100%; padding: 20px 15px; }
+
+        .love-card {
+            background: #fff; border-radius: 20px; padding: 30px 15px;
+            margin-bottom: 25px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.03); position: relative;
+        }
+        .love-card::before {
+            content: ''; position: absolute; left: 0; top: 30px; bottom: 30px;
+            width: 4px; background: #f38383; border-radius: 0 4px 4px 0;
+        }
+        .card-heading { font-family: 'Dancing Script', cursive; font-size: 3rem; color: #f38383; margin-bottom: 5px; }
+        .heading-line { width: 65px; height: 3px; background: #f38383; margin: 0 auto 25px; border-radius: 2px; }
+
+        .countdown-row { display: flex; justify-content: space-between; margin: 25px 0; }
+        .countdown-box {
+            background: #eb8784; color: white; width: 23%; padding: 15px 5px;
+            border-radius: 12px; box-shadow: 0 4px 12px rgba(235, 135, 132, 0.35);
+        }
+        .countdown-value { font-size: 1.6rem; font-weight: 600; }
+        .countdown-label { font-size: 0.70rem; text-transform: uppercase; font-weight: 500; margin-top: 2px; opacity: 0.9; }
+
+        .card-description { font-size: 0.88rem; color: #666; line-height: 1.6; padding: 0 10px; }
+
+        .embed-video {
+            position: relative; padding-bottom: 56.25%; height: 0;
+            border-radius: 15px; overflow: hidden; margin-bottom: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+        }
+        .embed-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+        .song-title-text { font-size: 1.1rem; font-weight: 500; color: #444; margin-bottom: 5px; font-style: italic; }
+
+        .photo-stack { display: flex; flex-direction: column; gap: 15px; }
+        .photo-stack img { width: 100%; border-radius: 15px; object-fit: cover; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+
+        .text-letter-body { text-align: justify; padding: 0 5px; }
+        .text-letter-body p { font-size: 0.95rem; color: #444; line-height: 1.8; margin-bottom: 15px; text-indent: 12px; }
+        .special-ask { font-weight: 600; color: #333; font-size: 1.05rem; margin-top: 20px; text-align: center; }
+
+        .copyright-bar { background: #404040; color: #cccccc; text-align: center; padding: 25px 15px; font-size: 0.8rem; margin-top: auto; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <div id="login-screen">
+            <h1 class="login-title">Ayşe 🤍 Ali </h1>
+            <p class="login-subtitle">Senin için özel olarak hazırladığım bu sayfaya erişmek için şifreni girin</p>
+            <p class="password-label">Şifre ("15haziran")</p>
+            <div class="input-wrapper">
+                <input type="password" id="secretKey" placeholder="Özel şifreniz">
+                <button id="submit-btn" onclick="validateKey()" class="action-btn">
+                    <i class="fa-solid fa-lock-open"></i> Aç
+                </button>
+            </div>
+            <div id="wrongNotice" class="error-alert">Yanlış girdiniz 🤦🏽‍♂️</div>
+        </div>
+
+        <div id="main-content">
+
+            <div class="love-card">
+                <h2 class="card-heading">Birlikte Geçirdiğimiz Süre</h2>
+                <div class="heading-line"></div>
+                <div class="countdown-row">
+                    <div class="countdown-box"><div id="val-days" class="countdown-value">00</div><div class="countdown-label">Gün</div></div>
+                    <div class="countdown-box"><div id="val-hours" class="countdown-value">00</div><div class="countdown-label">Saat</div></div>
+                    <div class="countdown-box"><div id="val-mins" class="countdown-value">00</div><div class="countdown-label">Dakika</div></div>
+                    <div class="countdown-box"><div id="val-secs" class="countdown-value">00</div><div class="countdown-label">Saniye</div></div>
+                </div>
+                <p class="card-description">"Birlikte geçirdiğimiz her saniye çok değerli. Nice güzel günlere..."</p>
+            </div>
+
+            <div class="love-card">
+                <h2 class="card-heading">Bizim Şarkımız 🙃</h2>
+                <div class="heading-line"></div>
+                <div class="embed-video">
+                    <iframe src="https://www.youtube.com/embed/AIqqrpGMWRk?rel=0&modestbranding=1" allowfullscreen></iframe>
+                </div>
+                <p class="song-title-text">Yüzyüzeyken Konuşuruz - Kaş II</p>
+            </div>
+
+            <div class="love-card">
+                <h2 class="card-heading">Anılarımız</h2>
+                <div class="heading-line"></div>
+                <div class="photo-stack">
+                    <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=500&q=80" alt="Örnek Anı 1">
+                    <img src="https://images.unsplash.com/photo-1474552226712-ac0f0961a954?w=500&q=80" alt="Örnek Anı 2">
+                    <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=500&q=80" alt="Örnek Anı 3">
+                    <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=500&q=80" alt="Örnek Anı 4">
+                </div>
+            </div>
+
+            <div class="love-card">
+                <h2 class="card-heading">Sevgilime Özel</h2>
+                <div class="heading-line"></div>
+                <div class="text-letter-body">
+                   <p>Güzelim,</p>
+                    <p>Seninle geçen her gün, hayatımın bana sunduğu en güzel hediye. Bazen kelimeler, sana olan sevgimi ve içimdeki mutluluğu anlatmaya yetersiz kalıyor.</p>
+                    <p>Bu özel sayfayı, aramızdaki o eşsiz bağı kutlamak, anılarımızı biriktirmek ve sana küçük de olsa tebessüm ettirecek bir anı bırakmak için hazırladım.</p>
+                    <p class="special-ask">Seni çok seviyorum 🤍</p>
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="copyright-bar">
+            © 2026. Buğra Kuş ©Buğrainc Tüm hakları saklıdır.
+        </footer>
+
+    </div>
+
+    <script>
+        const relationshipStart = new Date(2025, 5, 15, 0, 0); 
+
+        function validateKey() {
+            const userInput = document.getElementById('secretKey').value.trim();
+            const loginLayer = document.getElementById('login-screen');
+            const contentLayer = document.getElementById('main-content');
+            const alertBox = document.getElementById('wrongNotice');
+
+            if (userInput === "15haziran") {
+                loginLayer.style.display = "none";
+                contentLayer.style.display = "block";
+                triggerCounter(); 
+                setInterval(triggerCounter, 1000); 
+            } else {
+                alertBox.style.display = "block";
+            }
+        }
+
+        document.getElementById('secretKey').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                validateKey();
+            }
+        });
+
+        function triggerCounter() {
+            const rightNow = new Date(); 
+            const durationDiff = rightNow - relationshipStart; 
+            const daysComputed = Math.floor(durationDiff / (1000 * 60 * 60 * 24));
+            const hoursComputed = Math.floor((durationDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minsComputed = Math.floor((durationDiff % (1000 * 60 * 60)) / (1000 * 60));
+            const secsComputed = Math.floor((durationDiff % (1000 * 60)) / 1000); 
+
+            document.getElementById('val-days').innerText = String(daysComputed).padStart(2, '0');
+            document.getElementById('val-hours').innerText = String(hoursComputed).padStart(2, '0');
+            document.getElementById('val-mins').innerText = String(minsComputed).padStart(2, '0');
+            document.getElementById('val-secs').innerText = String(secsComputed).padStart(2, '0'); 
+        }
+    </script>
+</body>
+</html>
